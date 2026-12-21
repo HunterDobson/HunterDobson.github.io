@@ -59,27 +59,7 @@
   .back{display:inline-block;margin-top:18px;font-weight:600;font-size:14.5px;color:var(--accent-ink);border-bottom:1px solid currentColor}
   @media (max-width:900px){.model{grid-template-columns:1fr}}
 </style>
-<link rel="preload" href="models/drone-arm-plate.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-arms.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-battery-pad.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-battery.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-bottom-plate.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-cam-plates.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-camera.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-flight-controller.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-hardware.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-motor-1.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-motor-2.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-motor-3.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-motor-4.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-prop-1.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-prop-2.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-prop-3.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-prop-4.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-receiver.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-standoffs.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-top-plate.glb" as="fetch" crossorigin>
-<link rel="preload" href="models/drone-vtx.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/fpv-drone.glb" as="fetch" crossorigin>
 <link rel="preload" href="models/l1-body-lower.glb" as="fetch" crossorigin>
 <link rel="preload" href="models/l1-body-upper.glb" as="fetch" crossorigin>
 <link rel="preload" href="models/l1-bulkhead.glb" as="fetch" crossorigin>
@@ -138,10 +118,10 @@
   </div>
 </section>
 
-<section class="model" id="drone" data-fit="0.78"
+<section class="model" id="drone" data-fit="0.85"
   data-views='[["3/4",[1.6,1.0,2.2],0],["Top",[0,1,0.02],0],["Front",[0,0.18,1],0],["Side",[1,0.18,0],0]]'
   data-stats='[["10 min","hover time on one 6S battery"],["300 m+","flight range covered"],["8:1","thrust-to-weight ratio"],["222 mm","motor-to-motor wheelbase"],["2","builders, learned soldering from zero"]]' 
-  data-parts='[{"file": "models/drone-arms.glb", "name": "Arms (carbon)", "color": "#1e2124", "metal": 0.25, "rough": 0.32}, {"file": "models/drone-bottom-plate.glb", "name": "Bottom plate (carbon)", "color": "#1e2124", "metal": 0.25, "rough": 0.32}, {"file": "models/drone-arm-plate.glb", "name": "Arm plate (carbon)", "color": "#1e2124", "metal": 0.25, "rough": 0.32}, {"file": "models/drone-top-plate.glb", "name": "Top plate (carbon)", "color": "#1e2124", "metal": 0.25, "rough": 0.32}, {"file": "models/drone-cam-plates.glb", "name": "Camera, chin and tail plates", "color": "#1e2124", "metal": 0.25, "rough": 0.32}, {"file": "models/drone-standoffs.glb", "name": "Standoffs", "color": "#8b5cf6", "metal": 0.7, "rough": 0.28}, {"file": "models/drone-hardware.glb", "name": "Screws, nuts and inserts", "color": "#d1d5db", "metal": 0.9, "rough": 0.22}, {"file": "models/drone-flight-controller.glb", "name": "Flight controller + ESC stack (Mamba F722)", "color": "#262a31", "metal": 0.2, "rough": 0.5}, {"file": "models/drone-vtx.glb", "name": "Video transmitter", "color": "#b8c0c8", "metal": 0.8, "rough": 0.3}, {"file": "models/drone-receiver.glb", "name": "ELRS receiver", "color": "#2563eb", "rough": 0.45}, {"file": "models/drone-camera.glb", "name": "Camera", "color": "#f59e0b", "metal": 0.2, "rough": 0.38}, {"file": "models/drone-battery-pad.glb", "name": "Battery pad", "color": "#3f3f46", "rough": 0.9}, {"file": "models/drone-battery.glb", "name": "6S 1200 mAh battery", "color": "#dc2626", "rough": 0.42}, {"file": "models/drone-motor-1.glb", "name": "2207 motor", "color": "#a3aab3", "metal": 0.85, "rough": 0.25}, {"file": "models/drone-motor-2.glb", "name": "2207 motor", "color": "#a3aab3", "metal": 0.85, "rough": 0.25}, {"file": "models/drone-motor-3.glb", "name": "2207 motor", "color": "#a3aab3", "metal": 0.85, "rough": 0.25}, {"file": "models/drone-motor-4.glb", "name": "2207 motor", "color": "#a3aab3", "metal": 0.85, "rough": 0.25}, {"file": "models/drone-prop-1.glb", "name": "5x4x3 prop", "spin": 1, "color": "#f97316", "rough": 0.33}, {"file": "models/drone-prop-2.glb", "name": "5x4x3 prop", "spin": -1, "color": "#f97316", "rough": 0.33}, {"file": "models/drone-prop-3.glb", "name": "5x4x3 prop", "spin": -1, "color": "#f97316", "rough": 0.33}, {"file": "models/drone-prop-4.glb", "name": "5x4x3 prop", "spin": 1, "color": "#f97316", "rough": 0.33}]'>
+  data-asm='{"file": "models/fpv-drone.glb", "rotate": [90, 0, 0], "root": "fpv (current) 2", "expand": ["GEPRC MK4 5in.step"], "spin": "5x4x3", "motor": "Xing", "names": [["Xing", "iFlight XING2 2207 motor"], ["5x4x3", "5×4×3 tri-blade prop"], ["Speedy Pizza", "CNHL 6S 1200 mAh battery"], ["PROTECTION SLEEVE", "Camera protection sleeve"], ["ASCENT", "Ascent Lite video transmitter"], ["Battery Pad", "Battery pad"], ["^Hardware", "Screws, nuts and inserts"], ["Carbon Fiber", "Carbon fiber plates (GEPRC Mark4)"], ["Standoff", "M3×25 standoffs"], ["Arms", "Carbon fiber arms"], ["BABY RATEL 2 CAMERA", "Caddx Baby Ratel 2 camera"], ["RP4TD", "RadioMaster RP4TD ELRS receiver"], ["Mamba", "Diatone Mamba F722 flight stack"]], "looks": [["5x4x3", {"color": "#38c6be", "opacity": 0.85, "rough": 0.22}], ["Speedy Pizza", {"color": "#f5c518", "rough": 0.38}], ["Carbon Fiber|Arms", {"color": "#1b1d20", "metal": 0.35, "rough": 0.3}], ["^Hardware|Standoff", {"metal": 0.85, "rough": 0.25}]]}'>
   <div class="stage">
     <canvas></canvas>
     <div class="overlay"><img src="assets/fpv-drone.webp" alt="Render of the FPV drone"><span class="ld">Loading 3D model…</span></div>
@@ -164,6 +144,6 @@
 </div>
 <footer><div class="wrap"><span>© 2026 Hunter Dobson</span><a href="index.html">Home</a></div></footer>
 
-<script src="viewer.js?v=3" defer></script>
+<script src="viewer.js?v=5" defer></script>
 </body>
 </html>
