@@ -32,7 +32,9 @@
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0 4px}
   .stats div{padding:14px 10px 12px 0}
   .stats div+div{padding-left:14px;border-left:1px solid var(--line)}
-  .stats b{display:block;font:700 26px/1.05 var(--head);letter-spacing:-.03em;color:var(--accent)}
+  .stats div:nth-child(3n+1){padding-left:0;border-left:0}
+  .stats div:nth-child(n+4){border-top:1px solid var(--line)}
+  .stats b{display:block;white-space:nowrap;font:700 clamp(20px,2.2vw,26px)/1.05 var(--head);letter-spacing:-.03em;color:var(--accent)}
   .stats span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.35}
   @media(max-width:620px){.views{top:auto;bottom:34px}.tools{flex-wrap:wrap;justify-content:flex-end;max-width:70%}}
   .ctrl{margin:22px 0 10px}
@@ -73,7 +75,7 @@
 <!-- Each .model block reads its parts from the data-parts JSON. Add parts by dropping STL files in /models and listing them here. -->
 <div class="wrap"><section class="model" id="l1" data-rot="[0,0,-62]"
   data-views='[["3/4",[1.6,1.0,2.2],1],["Profile",[0,0,1],0],["Nose on",[0,1,0.02],0],["Fin can",[0,-1,0.35],0]]'
-  data-stats='[["778 mm","long, nose tip to tail"],["67 mm","body tube outer diameter"]]' 
+  data-stats='[["778 mm","long, nose tip to tail"],["67 mm","body tube outer diameter"],["1–2 cal","stability margin in OpenRocket"],["½+","of the physical parts 3D printed in PLA"],["1","designer and builder, solo project"]]' 
   data-parts='[{"file": "models/l1-nose-cone.stl", "name": "Nose cone (Haack series)", "color": "#f7f8f6"}, {"file": "models/l1-body-upper.stl", "name": "Upper body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-coupler.stl", "name": "Tube coupler", "color": "#2f8f5b"}, {"file": "models/l1-bulkhead.stl", "name": "Bulkhead", "color": "#dfe6e1", "note": "from OpenRocket"}, {"file": "models/l1-body-lower.stl", "name": "Lower body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-motor-mount.stl", "name": "Motor mount tube (29 mm)", "color": "#8a948e", "note": "from OpenRocket"}, {"file": "models/l1-ring-upper.stl", "name": "Centering ring (upper)", "color": "#1d6b45"}, {"file": "models/l1-ring-middle.stl", "name": "Centering ring (middle)", "color": "#1d6b45"}, {"file": "models/l1-ring-lower.stl", "name": "Centering ring (lower)", "color": "#1d6b45"}, {"file": "models/l1-fin.stl", "name": "Fin 1", "color": "#25302a", "rotate": [0, 0, 0]}, {"file": "models/l1-fin.stl", "name": "Fin 2", "color": "#25302a", "rotate": [0, 120, 0]}, {"file": "models/l1-fin.stl", "name": "Fin 3", "color": "#25302a", "rotate": [0, 240, 0]}]'>
   <div class="stage">
     <canvas></canvas>
@@ -96,7 +98,7 @@
 
 <section class="model" id="drone"
   data-views='[["3/4",[1.6,1.0,2.2],0],["Top",[0,1,0.02],0],["Front",[0,0.18,1],0],["Side",[1,0.18,0],0]]'
-  data-stats='[["222 mm","motor-to-motor wheelbase"],["4 × 2207","motors spinning 5-inch, 3-blade props"]]' 
+  data-stats='[["10 min","hover time on one 6S battery"],["300 m+","flight range covered"],["8:1","thrust-to-weight ratio"],["222 mm","motor-to-motor wheelbase"],["2","builders, learned soldering from zero"]]' 
   data-parts='[{"file": "models/drone-arms.stl", "name": "Arms (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-bottom-plate.stl", "name": "Bottom plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-arm-plate.stl", "name": "Arm plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-top-plate.stl", "name": "Top plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-cam-plates.stl", "name": "Camera, chin and tail plates", "color": "#2a2f2c"}, {"file": "models/drone-standoffs.stl", "name": "Standoffs", "color": "#8a948e"}, {"file": "models/drone-hardware.stl", "name": "Screws, nuts and inserts", "color": "#aab3ad"}, {"file": "models/drone-flight-controller.stl", "name": "Flight controller + ESC stack (Mamba F722)", "color": "#1d6b45"}, {"file": "models/drone-vtx.stl", "name": "Video transmitter", "color": "#2f8f5b"}, {"file": "models/drone-receiver.stl", "name": "ELRS receiver", "color": "#dfe6e1"}, {"file": "models/drone-camera.stl", "name": "Camera", "color": "#f7f8f6"}, {"file": "models/drone-battery-pad.stl", "name": "Battery pad", "color": "#555d58"}, {"file": "models/drone-battery.stl", "name": "6S 1200 mAh battery", "color": "#1d6b45"}, {"file": "models/drone-motor-1.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-2.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-3.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-4.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-prop-1.stl", "name": "5x4x3 prop", "spin": 1, "color": "#1d6b45"}, {"file": "models/drone-prop-2.stl", "name": "5x4x3 prop", "spin": -1, "color": "#1d6b45"}, {"file": "models/drone-prop-3.stl", "name": "5x4x3 prop", "spin": -1, "color": "#1d6b45"}, {"file": "models/drone-prop-4.stl", "name": "5x4x3 prop", "spin": 1, "color": "#1d6b45"}]'>
   <div class="stage">
     <canvas></canvas>

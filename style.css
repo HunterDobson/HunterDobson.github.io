@@ -165,4 +165,8 @@ footer a:hover{color:var(--ink)}
   .head{flex-direction:column;align-items:flex-start}
 }
 
-.pfacts{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 0;white-space:nowrap}
+.pfacts{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 0;white-space:nowrap}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:18px}
+.mstats div+div{border-left:1px solid var(--line);padding-left:16px}
+.mstats b{display:block;white-space:nowrap;font:700 clamp(28px,3vw,38px)/1 var(--head);letter-spacing:-.04em;color:var(--accent)}
+.mstats span{display:block;font-size:13px;color:var(--muted);margin-top:6px;max-width:16ch}
