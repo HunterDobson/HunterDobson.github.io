@@ -34,3 +34,13 @@ addEventListener('load', () => setTimeout(() => {
   'models/l1-ring-upper.glb'];
   files.forEach(href => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l); });
 }, 1500));
+
+// Hero reel: some phones (low power mode, in-app browsers) block autoplay, so nudge it and retry on the first tap
+(function () {
+  const v = document.querySelector('.reel video');
+  if (!v) return;
+  v.muted = true; v.setAttribute('muted', '');
+  const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  go();
+  ['touchstart', 'pointerdown', 'scroll'].forEach(ev => addEventListener(ev, function once() { if (v.paused) go(); removeEventListener(ev, once); }, { passive: true }));
+})();
