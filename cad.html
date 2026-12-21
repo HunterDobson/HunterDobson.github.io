@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D CAD · Hunter Dobson</title>
+<meta name="description" content="Interactive 3D CAD of Hunter Dobson's Tripoli L1 rocket and 6S FPV drone. Rotate, zoom and explode the assemblies.">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .cad-head{padding-top:56px;padding-bottom:8px}
+  .cad-head h1{font-size:clamp(38px,5vw,60px);margin:14px 0 14px}
+  .cad-head p{color:var(--body);max-width:60ch;margin:0}
+  .model{display:grid;grid-template-columns:1.55fr 1fr;gap:44px;align-items:start;padding:44px 0;border-bottom:1px solid var(--line)}
+  .stage{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#f6f8f5,#e4e9e4)}
+  .stage canvas{display:block;width:100%;height:100%;cursor:grab}.stage canvas:active{cursor:grabbing}
+  .overlay{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+  .hint{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
+  .tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+  .tools button{font:500 12px var(--sans);background:rgba(255,255,255,.85);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
+  .tools button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .panel h2{font-size:clamp(28px,3vw,38px);margin:10px 0 12px}
+  .panel p{color:var(--body);margin:0 0 18px;font-size:15.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 6px}
+  .tags li{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--body);border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:#fff}
+  .ctrl{margin:22px 0 10px}
+  .ctrl label{display:flex;justify-content:space-between}
+  input[type=range]{width:100%;accent-color:var(--accent-ink);margin-top:8px}
+  .parts{list-style:none;padding:0;margin:12px 0 0;max-height:260px;overflow:auto;border-top:1px solid var(--line)}
+  .parts li{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:7px 2px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;color:var(--ink)}
+  .parts li:hover{color:var(--accent)}
+  .parts li.off{opacity:.35}
+  .parts i{width:10px;height:10px;border-radius:2px;flex:0 0 10px;border:1px solid rgba(0,0,0,.15)}
+  .back{display:inline-block;margin-top:18px;font-weight:600;font-size:14.5px;color:var(--accent-ink);border-bottom:1px solid currentColor}
+  @media (max-width:900px){.model{grid-template-columns:1fr}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img class="me" src="assets/headshot-sm.webp" alt="">Hunter Dobson</a>
+    <nav class="links">
+      <a href="index.html#work">Work</a>
+      <a href="cad.html">3D CAD</a>
+      <a href="index.html#recs">Recommendations</a>
+      <a href="index.html#about">About</a>
+      <a class="btn-line" href="https://www.linkedin.com/in/hunterdobson0528" target="_blank" rel="noopener">Let's connect ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cad-head wrap">
+  <p class="mono acc">3D CAD</p>
+  <h1>Spin the hardware.</h1>
+  <p>These are my actual CAD models. Drag to rotate, scroll or pinch to zoom, and use the slider to pull each assembly apart and see how the parts fit together.</p>
+</section>
+
+<!-- Each .model block reads its parts from the data-parts JSON. Add parts by dropping STL files in /models and listing them here. -->
+<div class="wrap"><section class="model" id="l1" data-rot="[0,0,-62]"
+  data-parts='[{"file": "models/l1-nose-cone.stl", "name": "Nose cone (Haack series)", "color": "#f7f8f6"}, {"file": "models/l1-body-upper.stl", "name": "Upper body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-coupler.stl", "name": "Tube coupler", "color": "#2f8f5b"}, {"file": "models/l1-bulkhead.stl", "name": "Bulkhead", "color": "#dfe6e1", "note": "from OpenRocket"}, {"file": "models/l1-body-lower.stl", "name": "Lower body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-motor-mount.stl", "name": "Motor mount tube (29 mm)", "color": "#8a948e", "note": "from OpenRocket"}, {"file": "models/l1-ring-upper.stl", "name": "Centering ring (upper)", "color": "#1d6b45"}, {"file": "models/l1-ring-middle.stl", "name": "Centering ring (middle)", "color": "#1d6b45"}, {"file": "models/l1-ring-lower.stl", "name": "Centering ring (lower)", "color": "#1d6b45"}, {"file": "models/l1-fin.stl", "name": "Fin 1", "color": "#25302a", "rotate": [0, 0, 0]}, {"file": "models/l1-fin.stl", "name": "Fin 2", "color": "#25302a", "rotate": [0, 120, 0]}, {"file": "models/l1-fin.stl", "name": "Fin 3", "color": "#25302a", "rotate": [0, 240, 0]}]'>
+  <div class="stage">
+    <canvas></canvas>
+    <div class="overlay">L1 rocket model coming soon.</div>
+    <div class="tools"><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
+    <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
+  </div>
+  <div class="panel">
+    <p class="mono acc">02 / Rocketry</p>
+    <h2>Tripoli Level 1 rocket</h2>
+    <p>Designed from scratch in OpenRocket and SolidWorks. I 3D printed and laser cut the nose cone, bulkheads, centering rings, fins and couplers in the UNLV makerspace, and kept it stable between 1 and 2 calibers in simulation. Parts are placed exactly where my OpenRocket design puts them; the see-through tubes are drawn from its dimensions.</p>
+    <ul class="tags"><li>SolidWorks</li><li>OpenRocket</li><li>3D printing</li><li>Laser cutting</li></ul>
+    <div class="ctrl"><label class="mono">Explode view <span class="xv">0%</span></label><input type="range" class="explode" min="0" max="100" value="0"></div>
+    <ul class="parts"></ul>
+    <a class="back" href="index.html#l1">← Back to the project</a>
+  </div>
+</section>
+
+<section class="model" id="drone"
+  data-parts='[{"file": "models/drone-arms.stl", "name": "Arms (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-bottom-plate.stl", "name": "Bottom plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-arm-plate.stl", "name": "Arm plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-top-plate.stl", "name": "Top plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-cam-plates.stl", "name": "Camera, chin and tail plates", "color": "#2a2f2c"}, {"file": "models/drone-standoffs.stl", "name": "Standoffs", "color": "#8a948e"}, {"file": "models/drone-hardware.stl", "name": "Screws, nuts and inserts", "color": "#aab3ad"}, {"file": "models/drone-flight-controller.stl", "name": "Flight controller + ESC stack (Mamba F722)", "color": "#1d6b45"}, {"file": "models/drone-vtx.stl", "name": "Video transmitter", "color": "#2f8f5b"}, {"file": "models/drone-receiver.stl", "name": "ELRS receiver", "color": "#dfe6e1"}, {"file": "models/drone-camera.stl", "name": "Camera", "color": "#f7f8f6"}, {"file": "models/drone-battery-pad.stl", "name": "Battery pad", "color": "#555d58"}, {"file": "models/drone-battery.stl", "name": "6S 1200 mAh battery", "color": "#1d6b45"}, {"file": "models/drone-motor-1.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-2.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-3.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-4.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-prop-1.stl", "name": "5x4x3 prop", "color": "#1d6b45"}, {"file": "models/drone-prop-2.stl", "name": "5x4x3 prop", "color": "#1d6b45"}, {"file": "models/drone-prop-3.stl", "name": "5x4x3 prop", "color": "#1d6b45"}, {"file": "models/drone-prop-4.stl", "name": "5x4x3 prop", "color": "#1d6b45"}]'>
+  <div class="stage">
+    <canvas></canvas>
+    <div class="overlay">FPV drone model coming soon.</div>
+    <div class="tools"><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
+    <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
+  </div>
+  <div class="panel">
+    <p class="mono acc">03 / Hardware</p>
+    <h2>6S FPV drone</h2>
+    <p>Before buying a single part, I assembled the full 5-inch 6S build in CAD from the manufacturers' models (GEPRC frame, 2207 motors, Mamba F722 stack, ELRS receiver, VTX and battery) to check fit, clearances and the electronics stack. Pull it apart to see how it all fits.</p>
+    <ul class="tags"><li>SolidWorks assembly</li><li>8:1 thrust-to-weight</li><li>10 min hover</li></ul>
+    <div class="ctrl"><label class="mono">Explode view <span class="xv">0%</span></label><input type="range" class="explode" min="0" max="100" value="0"></div>
+    <ul class="parts"></ul>
+    <a class="back" href="index.html#drone">← Back to the project</a>
+  </div>
+</section>
+
+</div>
+<footer><div class="wrap"><span>© 2026 Hunter Dobson</span><a href="index.html">Home</a></div></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const PALETTE = ['#7fe0a8', '#e8fff1', '#4fb37f', '#b9c4be', '#2f8f5b', '#d7f5e3', '#8aa397'];
+
+document.querySelectorAll('.model').forEach(setup);
+
+function setup(sec) {
+  const parts = JSON.parse(sec.dataset.parts || '[]');
+  const canvas = sec.querySelector('canvas');
+  const overlay = sec.querySelector('.overlay');
+  const stage = sec.querySelector('.stage');
+  if (!parts.length) return; // keeps the "coming soon" message
+
+  overlay.textContent = 'Loading model…';
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 4 / 3, 0.1, 10000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.3));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(-4, 2, -3); scene.add(rim);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
+
+  const group = new THREE.Group(); scene.add(group);
+  const items = [];
+  const stl = new STLLoader(), gltf = new GLTFLoader();
+  const list = sec.querySelector('.parts');
+
+  Promise.all(parts.map((p, i) => new Promise((res, rej) => {
+    const color = p.color || PALETTE[i % PALETTE.length];
+    const mat = new THREE.MeshStandardMaterial({ color, metalness: .25, roughness: .45, side: THREE.DoubleSide, transparent: p.opacity < 1, opacity: p.opacity ?? 1, depthWrite: !(p.opacity < 1) });
+    const done = obj => { obj.traverse?.(o => { if (o.isMesh) { o.material = mat; } }); res({ obj, mat, p, color }); };
+    if (/\.(glb|gltf)$/i.test(p.file)) gltf.load(p.file, g => done(g.scene), undefined, rej);
+    else stl.load(p.file, geo => { geo.computeVertexNormals(); done(new THREE.Mesh(geo, mat)); }, undefined, rej);
+  }))).then(loaded => {
+    loaded.forEach(({ obj, mat, p, color }) => {
+      if (p.rotate) obj.rotation.set(...p.rotate.map(d => d * Math.PI / 180));
+      if (p.offset) obj.position.set(...p.offset);
+      group.add(obj);
+      items.push({ obj, mat, home: obj.position.clone(), p });
+      const li = document.createElement('li');
+      li.innerHTML = `<i style="background:${color}"></i>${p.name}${p.note ? ` <small style="opacity:.6">· ${p.note}</small>` : ''}`;
+      li.onclick = () => { obj.visible = !obj.visible; li.classList.toggle('off', !obj.visible); };
+      list.appendChild(li);
+    });
+    // Explode directions in the assembly's own frame, then tilt and center it
+    const c0 = new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3());
+    items.forEach(it => { it.dir = new THREE.Box3().setFromObject(it.obj).getCenter(new THREE.Vector3()).sub(c0); });
+    const tilt = JSON.parse(sec.dataset.rot || '[0,0,0]');
+    group.rotation.set(...tilt.map(d => d * Math.PI / 180));
+    const box = new THREE.Box3().setFromObject(group), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+    group.position.sub(c);
+    const r = s.length() / 2, d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.15;
+    const v = new THREE.Vector3(1.6, 1.0, 2.2).normalize().multiplyScalar(d);
+    frame = () => { camera.position.copy(v); camera.near = r / 100; camera.far = r * 100; camera.updateProjectionMatrix(); controls.target.set(0, 0, 0); controls.update(); };
+    frame();
+    overlay.remove();
+  }).catch(() => { overlay.textContent = 'Could not load the model.'; });
+
+  let frame = () => {};
+  const xs = sec.querySelector('.explode'), xv = sec.querySelector('.xv');
+  xs.oninput = () => {
+    const k = xs.value / 100; xv.textContent = xs.value + '%';
+    items.forEach(it => it.obj.position.copy(it.home).addScaledVector(it.dir, k * 0.9));
+  };
+  sec.querySelectorAll('.tools button').forEach(b => b.onclick = () => {
+    const t = b.dataset.t;
+    if (t === 'spin') { controls.autoRotate = !controls.autoRotate; b.classList.toggle('on', controls.autoRotate); }
+    if (t === 'wire') { const on = b.classList.toggle('on'); items.forEach(it => it.mat.wireframe = on); }
+    if (t === 'reset') { xs.value = 0; xs.oninput(); frame(); }
+    if (t === 'full') { document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.(); }
+  });
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+  // Only render while on screen
+  let vis = false;
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(stage);
+  renderer.setAnimationLoop(() => { if (!vis) return; controls.update(); renderer.render(scene, camera); });
+}
+</script>
+</body>
+</html>
