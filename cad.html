@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=12">
 <style>
   .cad-head{padding-top:56px;padding-bottom:8px}
   .cad-head h1{font-size:clamp(38px,5vw,60px);margin:14px 0 14px}
@@ -98,11 +98,11 @@
 <div class="wrap"><section class="model" id="l1" data-fit="0.92" data-rot="[0,0,-62]"
   data-views='[["3/4",[1.6,1.0,2.2],1],["Profile",[0,0,1],0],["Nose on",[0,1,0.02],0],["Fin can",[0,-1,0.35],0]]'
   data-stats='[["778 mm","long, nose tip to tail"],["67 mm","body tube outer diameter"],["1–2 cal","stability margin in OpenRocket"],["½+","of the physical parts 3D printed in PLA"],["1","designer and builder, solo project"]]' 
-  data-parts='[{"file": "models/l1-nose-cone.glb", "name": "Nose cone (Haack series)", "color": "#f8fafc", "rough": 0.28}, {"file": "models/l1-body-upper.glb", "name": "Upper body tube", "note": "from OpenRocket", "color": "#1d6b45", "opacity": 0.62, "rough": 0.35}, {"file": "models/l1-coupler.glb", "name": "Tube coupler", "color": "#e6d2ae", "rough": 0.7}, {"file": "models/l1-bulkhead.glb", "name": "Bulkhead", "note": "from OpenRocket", "color": "#c9a06a", "rough": 0.75}, {"file": "models/l1-body-lower.glb", "name": "Lower body tube", "note": "from OpenRocket", "color": "#1d6b45", "opacity": 0.62, "rough": 0.35}, {"file": "models/l1-motor-mount.glb", "name": "Motor mount tube (29 mm)", "note": "from OpenRocket", "color": "#3f3f46", "rough": 0.5}, {"file": "models/l1-ring-upper.glb", "name": "Centering ring (upper)", "color": "#f97316", "rough": 0.45}, {"file": "models/l1-ring-middle.glb", "name": "Centering ring (middle)", "color": "#f97316", "rough": 0.45}, {"file": "models/l1-ring-lower.glb", "name": "Centering ring (lower)", "color": "#f97316", "rough": 0.45}, {"file": "models/l1-fin.glb", "name": "Fin 1", "rotate": [0, 0, 0], "color": "#f97316", "rough": 0.4}, {"file": "models/l1-fin.glb", "name": "Fin 2", "rotate": [0, 120, 0], "color": "#f97316", "rough": 0.4}, {"file": "models/l1-fin.glb", "name": "Fin 3", "rotate": [0, 240, 0], "color": "#f97316", "rough": 0.4}]'>
+  data-parts='[{"file": "models/l1-nose-cone.glb", "name": "Nose cone (Haack series)", "color": "#1c1f22", "rough": 0.3, "metal": 0.15}, {"file": "models/l1-body-upper.glb", "name": "Upper body tube", "note": "from OpenRocket", "color": "#1d6b45", "opacity": 0.62, "rough": 0.35}, {"file": "models/l1-coupler.glb", "name": "Tube coupler", "color": "#e6d2ae", "rough": 0.7}, {"file": "models/l1-bulkhead.glb", "name": "Bulkhead", "note": "from OpenRocket", "color": "#c9a06a", "rough": 0.75}, {"file": "models/l1-body-lower.glb", "name": "Lower body tube", "note": "from OpenRocket", "color": "#1d6b45", "opacity": 0.62, "rough": 0.35}, {"file": "models/l1-motor-mount.glb", "name": "Motor mount tube (29 mm)", "note": "from OpenRocket", "color": "#3f3f46", "rough": 0.5}, {"file": "models/l1-ring-upper.glb", "name": "Centering ring (upper)", "color": "#f97316", "rough": 0.45}, {"file": "models/l1-ring-middle.glb", "name": "Centering ring (middle)", "color": "#f97316", "rough": 0.45}, {"file": "models/l1-ring-lower.glb", "name": "Centering ring (lower)", "color": "#f97316", "rough": 0.45}, {"file": "models/l1-fin.glb", "name": "Fin 1", "rotate": [0, 0, 0], "color": "#1c1f22", "rough": 0.35, "metal": 0.15}, {"file": "models/l1-fin.glb", "name": "Fin 2", "rotate": [0, 120, 0], "color": "#1c1f22", "rough": 0.35, "metal": 0.15}, {"file": "models/l1-fin.glb", "name": "Fin 3", "rotate": [0, 240, 0], "color": "#1c1f22", "rough": 0.35, "metal": 0.15}]'>
   <div class="stage">
     <canvas></canvas>
     <div class="overlay"><img src="assets/l1-rocket.webp" alt="Render of the L1 rocket"><span class="ld">Loading 3D model…</span></div>
-    <div class="tools"><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
+    <div class="tools"><button data-t="spin" class="on">Auto-rotate</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
     <div class="views"></div>
     <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
   </div>
@@ -121,11 +121,11 @@
 <section class="model" id="drone" data-fit="0.85"
   data-views='[["3/4",[1.6,1.0,2.2],0],["Top",[0,1,0.02],0],["Front",[0,0.18,1],0],["Side",[1,0.18,0],0]]'
   data-stats='[["10 min","hover time on one 6S battery"],["300 m+","flight range covered"],["8:1","thrust-to-weight ratio"],["222 mm","motor-to-motor wheelbase"],["2","builders, learned soldering from zero"]]' 
-  data-asm='{"file": "models/fpv-drone.glb", "rotate": [90, 0, 0], "root": "fpv (current) 2", "expand": ["GEPRC MK4 5in.step"], "spin": "5x4x3", "motor": "Xing", "names": [["Xing", "iFlight XING2 2207 motor"], ["5x4x3", "5×4×3 tri-blade prop"], ["Speedy Pizza", "CNHL 6S 1200 mAh battery"], ["PROTECTION SLEEVE", "Camera protection sleeve"], ["ASCENT", "Ascent Lite video transmitter"], ["Battery Pad", "Battery pad"], ["^Hardware", "Screws, nuts and inserts"], ["Carbon Fiber", "Carbon fiber plates (GEPRC Mark4)"], ["Standoff", "M3×25 standoffs"], ["Arms", "Carbon fiber arms"], ["BABY RATEL 2 CAMERA", "Caddx Baby Ratel 2 camera"], ["RP4TD", "RadioMaster RP4TD ELRS receiver"], ["Mamba", "Diatone Mamba F722 flight stack"]], "looks": [["5x4x3", {"color": "#38c6be", "opacity": 0.85, "rough": 0.22}], ["Speedy Pizza", {"color": "#f5c518", "rough": 0.38}], ["Carbon Fiber|Arms", {"color": "#1b1d20", "metal": 0.35, "rough": 0.3}], ["^Hardware|Standoff", {"metal": 0.85, "rough": 0.25}]]}'>
+  data-asm='{"file": "models/fpv-drone.glb", "components": 153, "rotate": [90, 0, 0], "root": "fpv (current) 2", "expand": ["GEPRC MK4 5in.step"], "spin": "5x4x3", "motor": "Xing", "names": [["Xing", "iFlight XING2 2207 motor"], ["5x4x3", "5×4×3 tri-blade prop"], ["Speedy Pizza", "CNHL 6S 1200 mAh battery"], ["PROTECTION SLEEVE", "Camera protection sleeve"], ["ASCENT", "Ascent Lite video transmitter"], ["Battery Pad", "Battery pad"], ["^Hardware", "Screws, nuts and inserts"], ["Carbon Fiber", "Carbon fiber plates (GEPRC Mark4)"], ["Standoff", "M3×25 standoffs"], ["Arms", "Carbon fiber arms"], ["BABY RATEL 2 CAMERA", "Caddx Baby Ratel 2 camera"], ["RP4TD", "RadioMaster RP4TD ELRS receiver"], ["Mamba", "Diatone Mamba F722 flight stack"]], "looks": [["5x4x3", {"color": "#38c6be", "opacity": 0.85, "rough": 0.22}], ["Speedy Pizza", {"color": "#f5c518", "rough": 0.38}], ["Carbon Fiber|Arms", {"color": "#1b1d20", "metal": 0.35, "rough": 0.3}], ["^Hardware|Standoff", {"metal": 0.85, "rough": 0.25}]]}'>
   <div class="stage">
     <canvas></canvas>
     <div class="overlay"><img src="assets/fpv-drone.webp" alt="Render of the FPV drone"><span class="ld">Loading 3D model…</span></div>
-    <div class="tools"><button data-t="props" class="on">Spin props</button><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
+    <div class="tools"><button data-t="props" class="on">Spin props</button><button data-t="spin" class="on">Auto-rotate</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
     <div class="views"></div>
     <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
   </div>
@@ -144,6 +144,6 @@
 </div>
 <footer><div class="wrap"><span>© 2026 Hunter Dobson</span><a href="index.html">Home</a></div></footer>
 
-<script src="viewer.js?v=5" defer></script>
+<script src="viewer.js?v=7" defer></script>
 </body>
 </html>

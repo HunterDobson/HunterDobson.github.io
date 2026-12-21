@@ -21,7 +21,7 @@ setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList
 // Warm the browser cache for the 3D page: once the home page has loaded, quietly fetch the CAD models
 addEventListener('load', () => setTimeout(() => {
   if (navigator.connection && navigator.connection.saveData) return;
-  const files = ['viewer.js?v=5', 'models/fpv-drone.glb',
+  const files = ['viewer.js?v=7', 'models/fpv-drone.glb',
   'models/l1-body-lower.glb',
   'models/l1-body-upper.glb',
   'models/l1-bulkhead.glb',
@@ -34,3 +34,13 @@ addEventListener('load', () => setTimeout(() => {
   'models/l1-ring-upper.glb'];
   files.forEach(href => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l); });
 }, 1500));
+
+// Hero reel: some phones (low power mode, in-app browsers) block autoplay, so nudge it and retry on the first tap
+(function () {
+  var v = document.querySelector('.reel video');
+  if (!v) return;
+  v.muted = true; v.setAttribute('muted', '');
+  var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  go();
+  ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { addEventListener(ev, function once() { if (v.paused) go(); removeEventListener(ev, once); }, { passive: true }); });
+})();

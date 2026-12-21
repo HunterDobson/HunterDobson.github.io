@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -54,29 +54,11 @@
       <p class="mono meta">Mechanical Engineer, Berk Aerospace &nbsp;/&nbsp; UNLV Honors &nbsp;/&nbsp; 3.8 GPA</p>
     </div>
     <div class="reveal">
-      <a class="shot hero-main" href="cad.html#l1">
-        <div class="art"><img src="assets/hero-rocket.webp" alt="Exploded CAD view of Hunter's Tripoli Level 1 rocket" ></div>
-        <figcaption><span>L1 rocket, exploded from my CAD</span><span>Spin it in 3D ↗</span></figcaption>
-      </a>
-      <div class="hero-tiles">
-        <a class="shot tile" href="cad.html#drone">
-          <div class="art"><img src="assets/fpv-drone.webp" alt="CAD render of Hunter's 6S FPV drone" loading="lazy"></div>
-          <figcaption>6S FPV drone ↗</figcaption>
-        </a>
-        <a class="shot tile" href="#berk">
-          <div class="art"><svg viewBox="0 0 320 150" role="img" aria-label="Mini diagram of the motor design and test loop" style="width:92%;height:auto">
-            <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="#1d6b45"/></marker></defs>
-            <g font-family="Inter, sans-serif" font-size="12" fill="#111a15" text-anchor="middle">
-              <rect x="6" y="40" width="88" height="40" rx="7" fill="#fff" stroke="#c9d1ca"/><text x="50" y="65">CAD</text>
-              <rect x="116" y="40" width="88" height="40" rx="7" fill="#fff" stroke="#c9d1ca"/><text x="160" y="65">Machine</text>
-              <rect x="226" y="40" width="88" height="40" rx="7" fill="#fff" stroke="#1d6b45" stroke-width="1.5"/><text x="270" y="65">Static fire</text>
-              <rect x="86" y="104" width="148" height="34" rx="7" fill="#e3ece6" stroke="#c9d1ca"/><text x="160" y="126">Analyze + revise</text>
-            </g>
-            <g stroke="#1d6b45" stroke-width="1.4" fill="none" marker-end="url(#m)"><path d="M94 60h20"/><path d="M204 60h20"/><path d="M270 80v41h-34"/><path d="M86 121H50V82"/></g>
-          </svg></div>
-          <figcaption>Berk motor program ↗</figcaption>
-        </a>
-      </div>
+      <figure class="shot hero-main reel">
+        <div class="art"><video src="assets/hero-reel.mp4" poster="assets/hero-reel-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Clips of Hunter's work: motor case and avionics sled CAD at Berk Aerospace, the rocket in the shop, and his FPV drone in flight"></video>
+          <span class="tag">Berk Aerospace · FPV drone</span></div>
+        <figcaption><span>Berk Aerospace and my FPV drone</span><span class="mono">Public footage</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -207,7 +189,7 @@
             <div><b>300 m+</b><span>flight range covered</span></div>
             <div><b>8:1</b><span>thrust-to-weight ratio</span></div>
           </div>
-          <p class="pfacts mono">21 parts · 4 views · spinning props</p>
+          <p class="pfacts mono">153 components · 4 views · spinning props</p>
           <a class="go3d" href="cad.html#drone">Explore it in 3D →</a>
         </div>
       </div>
@@ -363,6 +345,6 @@
 </main>
 
 <footer><div class="wrap"><span>© 2026 Hunter Dobson</span><a href="#top">Back to top ↑</a></div></footer>
-<script src="site.js?v=9"></script>
+<script src="site.js?v=12"></script>
 </body>
 </html>
