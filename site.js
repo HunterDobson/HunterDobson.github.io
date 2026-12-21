@@ -21,7 +21,7 @@ setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList
 // Warm the browser cache for the 3D page: once the home page has loaded, quietly fetch the CAD models
 addEventListener('load', () => setTimeout(() => {
   if (navigator.connection && navigator.connection.saveData) return;
-  const files = ['viewer.js?v=1',
+  const files = ['viewer.js?v=3',
   'models/drone-arm-plate.glb',
   'models/drone-arms.glb',
   'models/drone-battery-pad.glb',
