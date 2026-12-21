@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=' js'</script>
 <title>3D CAD · Hunter Dobson</title>
 <meta name="description" content="Interactive 3D CAD of Hunter Dobson's Tripoli L1 rocket and 6S FPV drone. Rotate, zoom and explode the assemblies.">
 <meta name="theme-color" content="#f7f8f6">
@@ -14,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
   .cad-head{padding-top:56px;padding-bottom:8px}
   .cad-head h1{font-size:clamp(38px,5vw,60px);margin:14px 0 14px}
@@ -26,6 +27,8 @@
   .overlay img{max-width:78%;max-height:62%;object-fit:contain;opacity:.55;filter:saturate(.6)}
   .overlay .ld{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:0 16px}
   .overlay.gone{opacity:0;pointer-events:none}
+  .stage.fs{position:fixed;inset:0;z-index:1000;border-radius:0;aspect-ratio:auto;width:100%;height:100%}
+  .fs-lock,.fs-lock body{overflow:hidden}
   .hint{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
   .tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}
   .tools button{font:500 12px var(--sans);background:rgba(255,255,255,.85);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
@@ -44,7 +47,7 @@
   .stats div:nth-child(n+4){border-top:1px solid var(--line)}
   .stats b{display:block;white-space:nowrap;font:700 clamp(20px,2.2vw,26px)/1.05 var(--head);letter-spacing:-.03em;color:var(--accent)}
   .stats span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.35}
-  @media(max-width:620px){.views{top:auto;bottom:34px}.tools{flex-wrap:wrap;justify-content:flex-end;max-width:70%}}
+  @media(max-width:620px){.stage{aspect-ratio:1/1}.hint{display:none}.tools{left:8px;right:8px;top:8px;flex-wrap:wrap;justify-content:flex-end;gap:4px}.tools button{font-size:11px;padding:4px 7px}.views{left:8px;top:auto;bottom:8px;padding:2px}.views button{font-size:11px;padding:4px 8px}}
   .ctrl{margin:22px 0 10px}
   .ctrl label{display:flex;justify-content:space-between}
   input[type=range]{width:100%;accent-color:var(--accent-ink);margin-top:8px}
@@ -56,10 +59,6 @@
   .back{display:inline-block;margin-top:18px;font-weight:600;font-size:14.5px;color:var(--accent-ink);border-bottom:1px solid currentColor}
   @media (max-width:900px){.model{grid-template-columns:1fr}}
 </style>
-<link rel="modulepreload" href="vendor/three/build/three.module.js">
-<link rel="modulepreload" href="vendor/three/examples/jsm/controls/OrbitControls.js">
-<link rel="modulepreload" href="vendor/three/examples/jsm/loaders/GLTFLoader.js">
-<link rel="modulepreload" href="vendor/three/examples/jsm/libs/meshopt_decoder.module.js">
 <link rel="preload" href="models/drone-arm-plate.glb" as="fetch" crossorigin>
 <link rel="preload" href="models/drone-arms.glb" as="fetch" crossorigin>
 <link rel="preload" href="models/drone-battery-pad.glb" as="fetch" crossorigin>
@@ -91,9 +90,7 @@
 <link rel="preload" href="models/l1-ring-lower.glb" as="fetch" crossorigin>
 <link rel="preload" href="models/l1-ring-middle.glb" as="fetch" crossorigin>
 <link rel="preload" href="models/l1-ring-upper.glb" as="fetch" crossorigin>
-<script type="importmap">
-{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
-</script>
+<noscript><style>.tools,.views,.ctrl,.hint,.overlay .ld{display:none}.overlay img{opacity:1;filter:none}</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -105,6 +102,7 @@
       <a href="index.html#recs">Recommendations</a>
       <a href="index.html#about">About</a>
       <a href="Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      <a href="https://docs.google.com/document/d/1cCx_Rg3GSBydOWEFCHxmyv_MEXHgEWP4/edit" target="_blank" rel="noopener">Condensed ↗</a>
       <a class="btn-line" href="https://www.linkedin.com/in/hunterdobson0528" target="_blank" rel="noopener">Let's connect ↗</a>
     </nav>
   </div>
@@ -166,158 +164,6 @@
 </div>
 <footer><div class="wrap"><span>© 2026 Hunter Dobson</span><a href="index.html">Home</a></div></footer>
 
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { STLLoader } from 'three/addons/loaders/STLLoader.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-
-const PALETTE = ['#7fe0a8', '#e8fff1', '#4fb37f', '#b9c4be', '#2f8f5b', '#d7f5e3', '#8aa397'];
-
-document.querySelectorAll('.model').forEach(setup);
-
-function setup(sec) {
-  const parts = JSON.parse(sec.dataset.parts || '[]');
-  const canvas = sec.querySelector('canvas');
-  const overlay = sec.querySelector('.overlay');
-  const stage = sec.querySelector('.stage');
-  if (!parts.length) return; // keeps the "coming soon" message
-
-  const ld = overlay.querySelector('.ld') || overlay;
-  const got = [], tot = [];
-  const showProgress = () => { const g = got.reduce((s, x) => s + (x || 0), 0), t = tot.reduce((s, x) => s + (x || 0), 0); if (t) ld.textContent = `Loading 3D model… ${Math.min(99, Math.round(100 * g / t))}%`; };
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
-  catch (e) { ld.textContent = '3D needs WebGL, which this browser has turned off. This is a render of the model.'; return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 4 / 3, 0.1, 10000);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.3));
-  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(-4, 2, -3); scene.add(rim);
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
-
-  const group = new THREE.Group(); scene.add(group);
-  const items = [];
-  const stl = new STLLoader(), gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const list = sec.querySelector('.parts');
-
-  Promise.all(parts.map((p, i) => new Promise((res, rej) => {
-    const color = p.color || PALETTE[i % PALETTE.length];
-    const mat = new THREE.MeshStandardMaterial({ color, metalness: .25, roughness: .45, side: THREE.DoubleSide, transparent: p.opacity < 1, opacity: p.opacity ?? 1, depthWrite: !(p.opacity < 1) });
-    const done = obj => { obj.traverse?.(o => { if (o.isMesh) { o.material = mat; } }); res({ obj, mat, p, color }); };
-    const prog = e => { if (e.total) { got[i] = e.loaded; tot[i] = e.total; showProgress(); } };
-    // Compressed GLB: copy the mesh out in plain floats, already in assembly space
-    if (/\.(glb|gltf)$/i.test(p.file)) gltf.load(p.file, g => {
-      g.scene.updateMatrixWorld(true);
-      let src; g.scene.traverse(o => { if (o.isMesh && !src) src = o; });
-      const a = src.geometry.attributes.position, pos = new Float32Array(a.count * 3);
-      for (let k = 0; k < a.count; k++) { pos[3*k] = a.getX(k); pos[3*k+1] = a.getY(k); pos[3*k+2] = a.getZ(k); }
-      let geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      if (src.geometry.index) geo.setIndex(Array.from(src.geometry.index.array));
-      geo.applyMatrix4(src.matrixWorld); geo = geo.toNonIndexed(); geo.computeVertexNormals();
-      done(new THREE.Mesh(geo, mat));
-    }, prog, rej);
-    else stl.load(p.file, geo => { geo.computeVertexNormals(); done(new THREE.Mesh(geo, mat)); }, prog, rej);
-  }))).then(loaded => {
-    // Props spin about their own motor's axis: move each prop's pivot onto the nearest motor
-    const motors = loaded.filter(l => /motor-\d/.test(l.p.file)).map(l => new THREE.Box3().setFromObject(l.obj).getCenter(new THREE.Vector3()));
-    loaded.filter(l => l.p.spin && motors.length).forEach(l => {
-      const pc = new THREE.Box3().setFromObject(l.obj).getCenter(new THREE.Vector3());
-      const m = motors.reduce((a, b) => Math.hypot(b.x - pc.x, b.z - pc.z) < Math.hypot(a.x - pc.x, a.z - pc.z) ? b : a);
-      l.obj.geometry.translate(-m.x, 0, -m.z); l.obj.position.set(m.x, 0, m.z);
-      spinners.push({ obj: l.obj, dir: l.p.spin });
-    });
-    // Model stats, measured from the loaded geometry
-    const raw = new THREE.Box3(); loaded.forEach(l => raw.expandByObject(l.obj));
-    let tris = 0; loaded.forEach(l => l.obj.traverse(o => { if (o.isMesh) tris += o.geometry.attributes.position.count / 3; }));
-    const uniq = new Set(loaded.map(l => l.p.name.replace(/\s*\d+$/, '').replace(/\s*\((upper|middle|lower)\)$/, ''))).size;
-    const extra = JSON.parse(sec.dataset.stats || '[]');
-    const cells = [[String(loaded.length), `parts in the assembly · ${uniq} unique`], ...extra];
-    sec.querySelector('.stats').innerHTML = cells.map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('');
-    sec.dataset.tris = Math.round(tris);
-    loaded.forEach(({ obj, mat, p, color }) => {
-      if (p.rotate) obj.rotation.set(...p.rotate.map(d => d * Math.PI / 180));
-      if (p.offset) obj.position.set(...p.offset);
-      group.add(obj);
-      items.push({ obj, mat, home: obj.position.clone(), p });
-      const li = document.createElement('li');
-      li.innerHTML = `<i style="background:${color}"></i>${p.name}${p.note ? ` <small style="opacity:.6">· ${p.note}</small>` : ''}`;
-      li.onclick = () => { obj.visible = !obj.visible; li.classList.toggle('off', !obj.visible); };
-      list.appendChild(li);
-    });
-    // Explode directions in the assembly's own frame, then tilt and center it
-    const c0 = new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3());
-    items.forEach(it => { it.dir = new THREE.Box3().setFromObject(it.obj).getCenter(new THREE.Vector3()).sub(c0); });
-    const tilt = JSON.parse(sec.dataset.rot || '[0,0,0]');
-    group.rotation.set(...tilt.map(d => d * Math.PI / 180));
-    const box = new THREE.Box3().setFromObject(group), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
-    group.position.sub(c);
-    const r = s.length() / 2, d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.15;
-    camera.near = r / 100; camera.far = r * 100; camera.updateProjectionMatrix();
-    const q = group.quaternion.clone();
-    // Preset views, defined in the model's own frame so they follow its tilt
-    const views = JSON.parse(sec.dataset.views || '[["3/4",[1.6,1.0,2.2],0]]');
-    const vbar = sec.querySelector('.views');
-    const goView = (i, instant) => {
-      const [, dir, keepTilt] = views[i];
-      const v3 = new THREE.Vector3(...dir); if (!keepTilt) v3.applyQuaternion(q);
-      to = v3.normalize().multiplyScalar(d); toT = 0;
-      if (instant) { camera.position.copy(to); to = null; }
-      controls.target.set(0, 0, 0); controls.update();
-      vbar.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
-    };
-    views.forEach(([name], i) => {
-      const b = document.createElement('button'); b.textContent = name;
-      b.onclick = () => { if (i) { controls.autoRotate = false; spinBtn?.classList.remove('on'); } goView(i); };
-      vbar.appendChild(b);
-    });
-    frame = () => goView(0, true);
-    frame();
-    overlay.classList.add('gone'); setTimeout(() => overlay.remove(), 500);
-  }).catch(() => { ld.textContent = 'The 3D viewer could not load on this device. This is a render of the model.'; });
-
-  let frame = () => {};
-  const spinners = []; let propsOn = true, to = null, toT = 0;
-  const spinBtn = sec.querySelector('[data-t="spin"]');
-  const clock = new THREE.Clock();
-  const xs = sec.querySelector('.explode'), xv = sec.querySelector('.xv');
-  xs.oninput = () => {
-    const k = xs.value / 100; xv.textContent = xs.value + '%';
-    items.forEach(it => it.obj.position.copy(it.home).addScaledVector(it.dir, k * 0.9));
-  };
-  sec.querySelectorAll('.tools button').forEach(b => b.onclick = () => {
-    const t = b.dataset.t;
-    if (t === 'props') { propsOn = b.classList.toggle('on'); }
-    if (t === 'spin') { controls.autoRotate = !controls.autoRotate; b.classList.toggle('on', controls.autoRotate); }
-    if (t === 'wire') { const on = b.classList.toggle('on'); items.forEach(it => it.mat.wireframe = on); }
-    if (t === 'reset') { xs.value = 0; xs.oninput(); frame(); }
-    if (t === 'full') { document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.(); }
-  });
-
-  function resize() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(stage); resize();
-  // Only render while on screen
-  let vis = false;
-  new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(stage);
-  renderer.setAnimationLoop(() => {
-    const dt = Math.min(clock.getDelta(), 0.05);
-    if (!vis) return;
-    if (propsOn) spinners.forEach(s => s.obj.rotation.y += s.dir * dt * 2 * Math.PI * 2.2);
-    if (to) {  // ease the camera to the chosen view
-      toT = Math.min(1, toT + dt * 2.2); camera.position.lerp(to, 0.08 + toT * 0.25);
-      if (camera.position.distanceTo(to) < 0.5) { camera.position.copy(to); to = null; }
-    }
-    controls.update(); renderer.render(scene, camera);
-  });
-  canvas.addEventListener('pointerdown', () => { to = null; vbar_off(); });
-  function vbar_off() { sec.querySelectorAll('.views button').forEach(b => b.classList.remove('on')); }
-}
-</script>
+<script src="viewer.js?v=1" defer></script>
 </body>
 </html>

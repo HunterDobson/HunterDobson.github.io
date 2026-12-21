@@ -11,13 +11,17 @@ const onScroll = () => nav && nav.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 // Gentle fade-in as sections enter the screen
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+// Safety net: never leave a section invisible, whatever happens above
+setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')), 4000);
 
 // Warm the browser cache for the 3D page: once the home page has loaded, quietly fetch the CAD models
 addEventListener('load', () => setTimeout(() => {
   if (navigator.connection && navigator.connection.saveData) return;
-  const files = ['vendor/three/build/three.module.js', 'vendor/three/examples/jsm/controls/OrbitControls.js', 'vendor/three/examples/jsm/loaders/GLTFLoader.js', 'vendor/three/examples/jsm/libs/meshopt_decoder.module.js',
+  const files = ['viewer.js?v=1',
   'models/drone-arm-plate.glb',
   'models/drone-arms.glb',
   'models/drone-battery-pad.glb',
