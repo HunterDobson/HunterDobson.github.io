@@ -26,6 +26,15 @@
   .panel p{color:var(--body);margin:0 0 18px;font-size:15.5px}
   .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 6px}
   .tags li{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--body);border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:#fff}
+  .views{position:absolute;left:12px;top:12px;display:flex;gap:4px;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:8px;padding:3px}
+  .views button{font:500 12px var(--sans);background:none;color:var(--body);border:0;border-radius:5px;padding:5px 9px;cursor:pointer}
+  .views button.on{background:var(--ink);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0 4px}
+  .stats div{padding:14px 10px 12px 0}
+  .stats div+div{padding-left:14px;border-left:1px solid var(--line)}
+  .stats b{display:block;font:700 26px/1.05 var(--head);letter-spacing:-.03em;color:var(--accent)}
+  .stats span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.35}
+  @media(max-width:620px){.views{top:auto;bottom:34px}.tools{flex-wrap:wrap;justify-content:flex-end;max-width:70%}}
   .ctrl{margin:22px 0 10px}
   .ctrl label{display:flex;justify-content:space-between}
   input[type=range]{width:100%;accent-color:var(--accent-ink);margin-top:8px}
@@ -63,11 +72,14 @@
 
 <!-- Each .model block reads its parts from the data-parts JSON. Add parts by dropping STL files in /models and listing them here. -->
 <div class="wrap"><section class="model" id="l1" data-rot="[0,0,-62]"
+  data-views='[["3/4",[1.6,1.0,2.2],1],["Profile",[0,0,1],0],["Nose on",[0,1,0.02],0],["Fin can",[0,-1,0.35],0]]'
+  data-stats='[["778 mm","long, nose tip to tail"],["67 mm","body tube outer diameter"]]' 
   data-parts='[{"file": "models/l1-nose-cone.stl", "name": "Nose cone (Haack series)", "color": "#f7f8f6"}, {"file": "models/l1-body-upper.stl", "name": "Upper body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-coupler.stl", "name": "Tube coupler", "color": "#2f8f5b"}, {"file": "models/l1-bulkhead.stl", "name": "Bulkhead", "color": "#dfe6e1", "note": "from OpenRocket"}, {"file": "models/l1-body-lower.stl", "name": "Lower body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-motor-mount.stl", "name": "Motor mount tube (29 mm)", "color": "#8a948e", "note": "from OpenRocket"}, {"file": "models/l1-ring-upper.stl", "name": "Centering ring (upper)", "color": "#1d6b45"}, {"file": "models/l1-ring-middle.stl", "name": "Centering ring (middle)", "color": "#1d6b45"}, {"file": "models/l1-ring-lower.stl", "name": "Centering ring (lower)", "color": "#1d6b45"}, {"file": "models/l1-fin.stl", "name": "Fin 1", "color": "#25302a", "rotate": [0, 0, 0]}, {"file": "models/l1-fin.stl", "name": "Fin 2", "color": "#25302a", "rotate": [0, 120, 0]}, {"file": "models/l1-fin.stl", "name": "Fin 3", "color": "#25302a", "rotate": [0, 240, 0]}]'>
   <div class="stage">
     <canvas></canvas>
     <div class="overlay">L1 rocket model coming soon.</div>
     <div class="tools"><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
+    <div class="views"></div>
     <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
   </div>
   <div class="panel">
@@ -75,6 +87,7 @@
     <h2>Tripoli Level 1 rocket</h2>
     <p>Designed from scratch in OpenRocket and SolidWorks. I 3D printed and laser cut the nose cone, bulkheads, centering rings, fins and couplers in the UNLV makerspace, and kept it stable between 1 and 2 calibers in simulation. Parts are placed exactly where my OpenRocket design puts them; the see-through tubes are drawn from its dimensions.</p>
     <ul class="tags"><li>SolidWorks</li><li>OpenRocket</li><li>3D printing</li><li>Laser cutting</li></ul>
+    <div class="stats"></div>
     <div class="ctrl"><label class="mono">Explode view <span class="xv">0%</span></label><input type="range" class="explode" min="0" max="100" value="0"></div>
     <ul class="parts"></ul>
     <a class="back" href="index.html#l1">← Back to the project</a>
@@ -82,11 +95,14 @@
 </section>
 
 <section class="model" id="drone"
-  data-parts='[{"file": "models/drone-arms.stl", "name": "Arms (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-bottom-plate.stl", "name": "Bottom plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-arm-plate.stl", "name": "Arm plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-top-plate.stl", "name": "Top plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-cam-plates.stl", "name": "Camera, chin and tail plates", "color": "#2a2f2c"}, {"file": "models/drone-standoffs.stl", "name": "Standoffs", "color": "#8a948e"}, {"file": "models/drone-hardware.stl", "name": "Screws, nuts and inserts", "color": "#aab3ad"}, {"file": "models/drone-flight-controller.stl", "name": "Flight controller + ESC stack (Mamba F722)", "color": "#1d6b45"}, {"file": "models/drone-vtx.stl", "name": "Video transmitter", "color": "#2f8f5b"}, {"file": "models/drone-receiver.stl", "name": "ELRS receiver", "color": "#dfe6e1"}, {"file": "models/drone-camera.stl", "name": "Camera", "color": "#f7f8f6"}, {"file": "models/drone-battery-pad.stl", "name": "Battery pad", "color": "#555d58"}, {"file": "models/drone-battery.stl", "name": "6S 1200 mAh battery", "color": "#1d6b45"}, {"file": "models/drone-motor-1.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-2.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-3.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-4.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-prop-1.stl", "name": "5x4x3 prop", "color": "#1d6b45"}, {"file": "models/drone-prop-2.stl", "name": "5x4x3 prop", "color": "#1d6b45"}, {"file": "models/drone-prop-3.stl", "name": "5x4x3 prop", "color": "#1d6b45"}, {"file": "models/drone-prop-4.stl", "name": "5x4x3 prop", "color": "#1d6b45"}]'>
+  data-views='[["3/4",[1.6,1.0,2.2],0],["Top",[0,1,0.02],0],["Front",[0,0.18,1],0],["Side",[1,0.18,0],0]]'
+  data-stats='[["222 mm","motor-to-motor wheelbase"],["4 × 2207","motors spinning 5-inch, 3-blade props"]]' 
+  data-parts='[{"file": "models/drone-arms.stl", "name": "Arms (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-bottom-plate.stl", "name": "Bottom plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-arm-plate.stl", "name": "Arm plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-top-plate.stl", "name": "Top plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-cam-plates.stl", "name": "Camera, chin and tail plates", "color": "#2a2f2c"}, {"file": "models/drone-standoffs.stl", "name": "Standoffs", "color": "#8a948e"}, {"file": "models/drone-hardware.stl", "name": "Screws, nuts and inserts", "color": "#aab3ad"}, {"file": "models/drone-flight-controller.stl", "name": "Flight controller + ESC stack (Mamba F722)", "color": "#1d6b45"}, {"file": "models/drone-vtx.stl", "name": "Video transmitter", "color": "#2f8f5b"}, {"file": "models/drone-receiver.stl", "name": "ELRS receiver", "color": "#dfe6e1"}, {"file": "models/drone-camera.stl", "name": "Camera", "color": "#f7f8f6"}, {"file": "models/drone-battery-pad.stl", "name": "Battery pad", "color": "#555d58"}, {"file": "models/drone-battery.stl", "name": "6S 1200 mAh battery", "color": "#1d6b45"}, {"file": "models/drone-motor-1.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-2.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-3.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-4.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-prop-1.stl", "name": "5x4x3 prop", "spin": 1, "color": "#1d6b45"}, {"file": "models/drone-prop-2.stl", "name": "5x4x3 prop", "spin": -1, "color": "#1d6b45"}, {"file": "models/drone-prop-3.stl", "name": "5x4x3 prop", "spin": -1, "color": "#1d6b45"}, {"file": "models/drone-prop-4.stl", "name": "5x4x3 prop", "spin": 1, "color": "#1d6b45"}]'>
   <div class="stage">
     <canvas></canvas>
     <div class="overlay">FPV drone model coming soon.</div>
-    <div class="tools"><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
+    <div class="tools"><button data-t="props" class="on">Spin props</button><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
+    <div class="views"></div>
     <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
   </div>
   <div class="panel">
@@ -94,6 +110,7 @@
     <h2>6S FPV drone</h2>
     <p>Before buying a single part, I assembled the full 5-inch 6S build in CAD from the manufacturers' models (GEPRC frame, 2207 motors, Mamba F722 stack, ELRS receiver, VTX and battery) to check fit, clearances and the electronics stack. Pull it apart to see how it all fits.</p>
     <ul class="tags"><li>SolidWorks assembly</li><li>8:1 thrust-to-weight</li><li>10 min hover</li></ul>
+    <div class="stats"></div>
     <div class="ctrl"><label class="mono">Explode view <span class="xv">0%</span></label><input type="range" class="explode" min="0" max="100" value="0"></div>
     <ul class="parts"></ul>
     <a class="back" href="index.html#drone">← Back to the project</a>
@@ -143,6 +160,22 @@ function setup(sec) {
     if (/\.(glb|gltf)$/i.test(p.file)) gltf.load(p.file, g => done(g.scene), undefined, rej);
     else stl.load(p.file, geo => { geo.computeVertexNormals(); done(new THREE.Mesh(geo, mat)); }, undefined, rej);
   }))).then(loaded => {
+    // Props spin about their own motor's axis: move each prop's pivot onto the nearest motor
+    const motors = loaded.filter(l => /motor-\d/.test(l.p.file)).map(l => new THREE.Box3().setFromObject(l.obj).getCenter(new THREE.Vector3()));
+    loaded.filter(l => l.p.spin && motors.length).forEach(l => {
+      const pc = new THREE.Box3().setFromObject(l.obj).getCenter(new THREE.Vector3());
+      const m = motors.reduce((a, b) => Math.hypot(b.x - pc.x, b.z - pc.z) < Math.hypot(a.x - pc.x, a.z - pc.z) ? b : a);
+      l.obj.geometry.translate(-m.x, 0, -m.z); l.obj.position.set(m.x, 0, m.z);
+      spinners.push({ obj: l.obj, dir: l.p.spin });
+    });
+    // Model stats, measured from the loaded geometry
+    const raw = new THREE.Box3(); loaded.forEach(l => raw.expandByObject(l.obj));
+    let tris = 0; loaded.forEach(l => l.obj.traverse(o => { if (o.isMesh) tris += o.geometry.attributes.position.count / 3; }));
+    const uniq = new Set(loaded.map(l => l.p.name.replace(/\s*\d+$/, '').replace(/\s*\((upper|middle|lower)\)$/, ''))).size;
+    const extra = JSON.parse(sec.dataset.stats || '[]');
+    const cells = [[String(loaded.length), `parts in the assembly · ${uniq} unique`], ...extra];
+    sec.querySelector('.stats').innerHTML = cells.map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('');
+    sec.dataset.tris = Math.round(tris);
     loaded.forEach(({ obj, mat, p, color }) => {
       if (p.rotate) obj.rotation.set(...p.rotate.map(d => d * Math.PI / 180));
       if (p.offset) obj.position.set(...p.offset);
@@ -161,13 +194,33 @@ function setup(sec) {
     const box = new THREE.Box3().setFromObject(group), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
     group.position.sub(c);
     const r = s.length() / 2, d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.15;
-    const v = new THREE.Vector3(1.6, 1.0, 2.2).normalize().multiplyScalar(d);
-    frame = () => { camera.position.copy(v); camera.near = r / 100; camera.far = r * 100; camera.updateProjectionMatrix(); controls.target.set(0, 0, 0); controls.update(); };
+    camera.near = r / 100; camera.far = r * 100; camera.updateProjectionMatrix();
+    const q = group.quaternion.clone();
+    // Preset views, defined in the model's own frame so they follow its tilt
+    const views = JSON.parse(sec.dataset.views || '[["3/4",[1.6,1.0,2.2],0]]');
+    const vbar = sec.querySelector('.views');
+    const goView = (i, instant) => {
+      const [, dir, keepTilt] = views[i];
+      const v3 = new THREE.Vector3(...dir); if (!keepTilt) v3.applyQuaternion(q);
+      to = v3.normalize().multiplyScalar(d); toT = 0;
+      if (instant) { camera.position.copy(to); to = null; }
+      controls.target.set(0, 0, 0); controls.update();
+      vbar.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+    };
+    views.forEach(([name], i) => {
+      const b = document.createElement('button'); b.textContent = name;
+      b.onclick = () => { if (i) { controls.autoRotate = false; spinBtn?.classList.remove('on'); } goView(i); };
+      vbar.appendChild(b);
+    });
+    frame = () => goView(0, true);
     frame();
     overlay.remove();
   }).catch(() => { overlay.textContent = 'Could not load the model.'; });
 
   let frame = () => {};
+  const spinners = []; let propsOn = true, to = null, toT = 0;
+  const spinBtn = sec.querySelector('[data-t="spin"]');
+  const clock = new THREE.Clock();
   const xs = sec.querySelector('.explode'), xv = sec.querySelector('.xv');
   xs.oninput = () => {
     const k = xs.value / 100; xv.textContent = xs.value + '%';
@@ -175,6 +228,7 @@ function setup(sec) {
   };
   sec.querySelectorAll('.tools button').forEach(b => b.onclick = () => {
     const t = b.dataset.t;
+    if (t === 'props') { propsOn = b.classList.toggle('on'); }
     if (t === 'spin') { controls.autoRotate = !controls.autoRotate; b.classList.toggle('on', controls.autoRotate); }
     if (t === 'wire') { const on = b.classList.toggle('on'); items.forEach(it => it.mat.wireframe = on); }
     if (t === 'reset') { xs.value = 0; xs.oninput(); frame(); }
@@ -189,7 +243,18 @@ function setup(sec) {
   // Only render while on screen
   let vis = false;
   new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(stage);
-  renderer.setAnimationLoop(() => { if (!vis) return; controls.update(); renderer.render(scene, camera); });
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!vis) return;
+    if (propsOn) spinners.forEach(s => s.obj.rotation.y += s.dir * dt * 2 * Math.PI * 2.2);
+    if (to) {  // ease the camera to the chosen view
+      toT = Math.min(1, toT + dt * 2.2); camera.position.lerp(to, 0.08 + toT * 0.25);
+      if (camera.position.distanceTo(to) < 0.5) { camera.position.copy(to); to = null; }
+    }
+    controls.update(); renderer.render(scene, camera);
+  });
+  canvas.addEventListener('pointerdown', () => { to = null; vbar_off(); });
+  function vbar_off() { sec.querySelectorAll('.views button').forEach(b => b.classList.remove('on')); }
 }
 </script>
 </body>
