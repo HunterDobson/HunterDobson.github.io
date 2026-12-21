@@ -13,3 +13,41 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 // Gentle fade-in as sections enter the screen
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Warm the browser cache for the 3D page: once the home page has loaded, quietly fetch the CAD models
+addEventListener('load', () => setTimeout(() => {
+  if (navigator.connection && navigator.connection.saveData) return;
+  const files = ['vendor/three/build/three.module.js', 'vendor/three/examples/jsm/controls/OrbitControls.js', 'vendor/three/examples/jsm/loaders/GLTFLoader.js', 'vendor/three/examples/jsm/libs/meshopt_decoder.module.js',
+  'models/drone-arm-plate.glb',
+  'models/drone-arms.glb',
+  'models/drone-battery-pad.glb',
+  'models/drone-battery.glb',
+  'models/drone-bottom-plate.glb',
+  'models/drone-cam-plates.glb',
+  'models/drone-camera.glb',
+  'models/drone-flight-controller.glb',
+  'models/drone-hardware.glb',
+  'models/drone-motor-1.glb',
+  'models/drone-motor-2.glb',
+  'models/drone-motor-3.glb',
+  'models/drone-motor-4.glb',
+  'models/drone-prop-1.glb',
+  'models/drone-prop-2.glb',
+  'models/drone-prop-3.glb',
+  'models/drone-prop-4.glb',
+  'models/drone-receiver.glb',
+  'models/drone-standoffs.glb',
+  'models/drone-top-plate.glb',
+  'models/drone-vtx.glb',
+  'models/l1-body-lower.glb',
+  'models/l1-body-upper.glb',
+  'models/l1-bulkhead.glb',
+  'models/l1-coupler.glb',
+  'models/l1-fin.glb',
+  'models/l1-motor-mount.glb',
+  'models/l1-nose-cone.glb',
+  'models/l1-ring-lower.glb',
+  'models/l1-ring-middle.glb',
+  'models/l1-ring-upper.glb'];
+  files.forEach(href => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l); });
+}, 1500));

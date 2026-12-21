@@ -22,7 +22,10 @@
   .model{display:grid;grid-template-columns:1.55fr 1fr;gap:44px;align-items:start;padding:44px 0;border-bottom:1px solid var(--line)}
   .stage{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#f6f8f5,#e4e9e4)}
   .stage canvas{display:block;width:100%;height:100%;cursor:grab}.stage canvas:active{cursor:grabbing}
-  .overlay{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);font-size:13.5px;background:inherit;transition:opacity .4s}
+  .overlay img{max-width:78%;max-height:62%;object-fit:contain;opacity:.55;filter:saturate(.6)}
+  .overlay .ld{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:0 16px}
+  .overlay.gone{opacity:0;pointer-events:none}
   .hint{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
   .tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}
   .tools button{font:500 12px var(--sans);background:rgba(255,255,255,.85);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
@@ -53,6 +56,41 @@
   .back{display:inline-block;margin-top:18px;font-weight:600;font-size:14.5px;color:var(--accent-ink);border-bottom:1px solid currentColor}
   @media (max-width:900px){.model{grid-template-columns:1fr}}
 </style>
+<link rel="modulepreload" href="vendor/three/build/three.module.js">
+<link rel="modulepreload" href="vendor/three/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="vendor/three/examples/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="vendor/three/examples/jsm/libs/meshopt_decoder.module.js">
+<link rel="preload" href="models/drone-arm-plate.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-arms.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-battery-pad.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-battery.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-bottom-plate.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-cam-plates.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-camera.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-flight-controller.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-hardware.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-motor-1.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-motor-2.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-motor-3.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-motor-4.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-prop-1.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-prop-2.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-prop-3.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-prop-4.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-receiver.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-standoffs.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-top-plate.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/drone-vtx.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-body-lower.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-body-upper.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-bulkhead.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-coupler.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-fin.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-motor-mount.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-nose-cone.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-ring-lower.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-ring-middle.glb" as="fetch" crossorigin>
+<link rel="preload" href="models/l1-ring-upper.glb" as="fetch" crossorigin>
 <script type="importmap">
 {"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
 </script>
@@ -82,10 +120,10 @@
 <div class="wrap"><section class="model" id="l1" data-rot="[0,0,-62]"
   data-views='[["3/4",[1.6,1.0,2.2],1],["Profile",[0,0,1],0],["Nose on",[0,1,0.02],0],["Fin can",[0,-1,0.35],0]]'
   data-stats='[["778 mm","long, nose tip to tail"],["67 mm","body tube outer diameter"],["1–2 cal","stability margin in OpenRocket"],["½+","of the physical parts 3D printed in PLA"],["1","designer and builder, solo project"]]' 
-  data-parts='[{"file": "models/l1-nose-cone.stl", "name": "Nose cone (Haack series)", "color": "#f7f8f6"}, {"file": "models/l1-body-upper.stl", "name": "Upper body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-coupler.stl", "name": "Tube coupler", "color": "#2f8f5b"}, {"file": "models/l1-bulkhead.stl", "name": "Bulkhead", "color": "#dfe6e1", "note": "from OpenRocket"}, {"file": "models/l1-body-lower.stl", "name": "Lower body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-motor-mount.stl", "name": "Motor mount tube (29 mm)", "color": "#8a948e", "note": "from OpenRocket"}, {"file": "models/l1-ring-upper.stl", "name": "Centering ring (upper)", "color": "#1d6b45"}, {"file": "models/l1-ring-middle.stl", "name": "Centering ring (middle)", "color": "#1d6b45"}, {"file": "models/l1-ring-lower.stl", "name": "Centering ring (lower)", "color": "#1d6b45"}, {"file": "models/l1-fin.stl", "name": "Fin 1", "color": "#25302a", "rotate": [0, 0, 0]}, {"file": "models/l1-fin.stl", "name": "Fin 2", "color": "#25302a", "rotate": [0, 120, 0]}, {"file": "models/l1-fin.stl", "name": "Fin 3", "color": "#25302a", "rotate": [0, 240, 0]}]'>
+  data-parts='[{"file": "models/l1-nose-cone.glb", "name": "Nose cone (Haack series)", "color": "#f7f8f6"}, {"file": "models/l1-body-upper.glb", "name": "Upper body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-coupler.glb", "name": "Tube coupler", "color": "#2f8f5b"}, {"file": "models/l1-bulkhead.glb", "name": "Bulkhead", "color": "#dfe6e1", "note": "from OpenRocket"}, {"file": "models/l1-body-lower.glb", "name": "Lower body tube", "color": "#c9d0cb", "opacity": 0.35, "note": "from OpenRocket"}, {"file": "models/l1-motor-mount.glb", "name": "Motor mount tube (29 mm)", "color": "#8a948e", "note": "from OpenRocket"}, {"file": "models/l1-ring-upper.glb", "name": "Centering ring (upper)", "color": "#1d6b45"}, {"file": "models/l1-ring-middle.glb", "name": "Centering ring (middle)", "color": "#1d6b45"}, {"file": "models/l1-ring-lower.glb", "name": "Centering ring (lower)", "color": "#1d6b45"}, {"file": "models/l1-fin.glb", "name": "Fin 1", "color": "#25302a", "rotate": [0, 0, 0]}, {"file": "models/l1-fin.glb", "name": "Fin 2", "color": "#25302a", "rotate": [0, 120, 0]}, {"file": "models/l1-fin.glb", "name": "Fin 3", "color": "#25302a", "rotate": [0, 240, 0]}]'>
   <div class="stage">
     <canvas></canvas>
-    <div class="overlay">L1 rocket model coming soon.</div>
+    <div class="overlay"><img src="assets/l1-rocket.webp" alt="Render of the L1 rocket"><span class="ld">Loading 3D model…</span></div>
     <div class="tools"><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
     <div class="views"></div>
     <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
@@ -105,10 +143,10 @@
 <section class="model" id="drone"
   data-views='[["3/4",[1.6,1.0,2.2],0],["Top",[0,1,0.02],0],["Front",[0,0.18,1],0],["Side",[1,0.18,0],0]]'
   data-stats='[["10 min","hover time on one 6S battery"],["300 m+","flight range covered"],["8:1","thrust-to-weight ratio"],["222 mm","motor-to-motor wheelbase"],["2","builders, learned soldering from zero"]]' 
-  data-parts='[{"file": "models/drone-arms.stl", "name": "Arms (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-bottom-plate.stl", "name": "Bottom plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-arm-plate.stl", "name": "Arm plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-top-plate.stl", "name": "Top plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-cam-plates.stl", "name": "Camera, chin and tail plates", "color": "#2a2f2c"}, {"file": "models/drone-standoffs.stl", "name": "Standoffs", "color": "#8a948e"}, {"file": "models/drone-hardware.stl", "name": "Screws, nuts and inserts", "color": "#aab3ad"}, {"file": "models/drone-flight-controller.stl", "name": "Flight controller + ESC stack (Mamba F722)", "color": "#1d6b45"}, {"file": "models/drone-vtx.stl", "name": "Video transmitter", "color": "#2f8f5b"}, {"file": "models/drone-receiver.stl", "name": "ELRS receiver", "color": "#dfe6e1"}, {"file": "models/drone-camera.stl", "name": "Camera", "color": "#f7f8f6"}, {"file": "models/drone-battery-pad.stl", "name": "Battery pad", "color": "#555d58"}, {"file": "models/drone-battery.stl", "name": "6S 1200 mAh battery", "color": "#1d6b45"}, {"file": "models/drone-motor-1.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-2.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-3.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-4.stl", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-prop-1.stl", "name": "5x4x3 prop", "spin": 1, "color": "#1d6b45"}, {"file": "models/drone-prop-2.stl", "name": "5x4x3 prop", "spin": -1, "color": "#1d6b45"}, {"file": "models/drone-prop-3.stl", "name": "5x4x3 prop", "spin": -1, "color": "#1d6b45"}, {"file": "models/drone-prop-4.stl", "name": "5x4x3 prop", "spin": 1, "color": "#1d6b45"}]'>
+  data-parts='[{"file": "models/drone-arms.glb", "name": "Arms (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-bottom-plate.glb", "name": "Bottom plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-arm-plate.glb", "name": "Arm plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-top-plate.glb", "name": "Top plate (carbon)", "color": "#2a2f2c"}, {"file": "models/drone-cam-plates.glb", "name": "Camera, chin and tail plates", "color": "#2a2f2c"}, {"file": "models/drone-standoffs.glb", "name": "Standoffs", "color": "#8a948e"}, {"file": "models/drone-hardware.glb", "name": "Screws, nuts and inserts", "color": "#aab3ad"}, {"file": "models/drone-flight-controller.glb", "name": "Flight controller + ESC stack (Mamba F722)", "color": "#1d6b45"}, {"file": "models/drone-vtx.glb", "name": "Video transmitter", "color": "#2f8f5b"}, {"file": "models/drone-receiver.glb", "name": "ELRS receiver", "color": "#dfe6e1"}, {"file": "models/drone-camera.glb", "name": "Camera", "color": "#f7f8f6"}, {"file": "models/drone-battery-pad.glb", "name": "Battery pad", "color": "#555d58"}, {"file": "models/drone-battery.glb", "name": "6S 1200 mAh battery", "color": "#1d6b45"}, {"file": "models/drone-motor-1.glb", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-2.glb", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-3.glb", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-motor-4.glb", "name": "2207 motor", "color": "#aab3ad"}, {"file": "models/drone-prop-1.glb", "name": "5x4x3 prop", "spin": 1, "color": "#1d6b45"}, {"file": "models/drone-prop-2.glb", "name": "5x4x3 prop", "spin": -1, "color": "#1d6b45"}, {"file": "models/drone-prop-3.glb", "name": "5x4x3 prop", "spin": -1, "color": "#1d6b45"}, {"file": "models/drone-prop-4.glb", "name": "5x4x3 prop", "spin": 1, "color": "#1d6b45"}]'>
   <div class="stage">
     <canvas></canvas>
-    <div class="overlay">FPV drone model coming soon.</div>
+    <div class="overlay"><img src="assets/fpv-drone.webp" alt="Render of the FPV drone"><span class="ld">Loading 3D model…</span></div>
     <div class="tools"><button data-t="props" class="on">Spin props</button><button data-t="spin" class="on">Auto-rotate</button><button data-t="wire">Wireframe</button><button data-t="reset">Reset</button><button data-t="full">Fullscreen</button></div>
     <div class="views"></div>
     <div class="hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
@@ -133,6 +171,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const PALETTE = ['#7fe0a8', '#e8fff1', '#4fb37f', '#b9c4be', '#2f8f5b', '#d7f5e3', '#8aa397'];
 
@@ -145,8 +184,12 @@ function setup(sec) {
   const stage = sec.querySelector('.stage');
   if (!parts.length) return; // keeps the "coming soon" message
 
-  overlay.textContent = 'Loading model…';
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  const ld = overlay.querySelector('.ld') || overlay;
+  const got = [], tot = [];
+  const showProgress = () => { const g = got.reduce((s, x) => s + (x || 0), 0), t = tot.reduce((s, x) => s + (x || 0), 0); if (t) ld.textContent = `Loading 3D model… ${Math.min(99, Math.round(100 * g / t))}%`; };
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+  catch (e) { ld.textContent = '3D needs WebGL, which this browser has turned off. This is a render of the model.'; return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 4 / 3, 0.1, 10000);
@@ -158,15 +201,26 @@ function setup(sec) {
 
   const group = new THREE.Group(); scene.add(group);
   const items = [];
-  const stl = new STLLoader(), gltf = new GLTFLoader();
+  const stl = new STLLoader(), gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const list = sec.querySelector('.parts');
 
   Promise.all(parts.map((p, i) => new Promise((res, rej) => {
     const color = p.color || PALETTE[i % PALETTE.length];
     const mat = new THREE.MeshStandardMaterial({ color, metalness: .25, roughness: .45, side: THREE.DoubleSide, transparent: p.opacity < 1, opacity: p.opacity ?? 1, depthWrite: !(p.opacity < 1) });
     const done = obj => { obj.traverse?.(o => { if (o.isMesh) { o.material = mat; } }); res({ obj, mat, p, color }); };
-    if (/\.(glb|gltf)$/i.test(p.file)) gltf.load(p.file, g => done(g.scene), undefined, rej);
-    else stl.load(p.file, geo => { geo.computeVertexNormals(); done(new THREE.Mesh(geo, mat)); }, undefined, rej);
+    const prog = e => { if (e.total) { got[i] = e.loaded; tot[i] = e.total; showProgress(); } };
+    // Compressed GLB: copy the mesh out in plain floats, already in assembly space
+    if (/\.(glb|gltf)$/i.test(p.file)) gltf.load(p.file, g => {
+      g.scene.updateMatrixWorld(true);
+      let src; g.scene.traverse(o => { if (o.isMesh && !src) src = o; });
+      const a = src.geometry.attributes.position, pos = new Float32Array(a.count * 3);
+      for (let k = 0; k < a.count; k++) { pos[3*k] = a.getX(k); pos[3*k+1] = a.getY(k); pos[3*k+2] = a.getZ(k); }
+      let geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      if (src.geometry.index) geo.setIndex(Array.from(src.geometry.index.array));
+      geo.applyMatrix4(src.matrixWorld); geo = geo.toNonIndexed(); geo.computeVertexNormals();
+      done(new THREE.Mesh(geo, mat));
+    }, prog, rej);
+    else stl.load(p.file, geo => { geo.computeVertexNormals(); done(new THREE.Mesh(geo, mat)); }, prog, rej);
   }))).then(loaded => {
     // Props spin about their own motor's axis: move each prop's pivot onto the nearest motor
     const motors = loaded.filter(l => /motor-\d/.test(l.p.file)).map(l => new THREE.Box3().setFromObject(l.obj).getCenter(new THREE.Vector3()));
@@ -222,8 +276,8 @@ function setup(sec) {
     });
     frame = () => goView(0, true);
     frame();
-    overlay.remove();
-  }).catch(() => { overlay.textContent = 'Could not load the model.'; });
+    overlay.classList.add('gone'); setTimeout(() => overlay.remove(), 500);
+  }).catch(() => { ld.textContent = 'The 3D viewer could not load on this device. This is a render of the model.'; });
 
   let frame = () => {};
   const spinners = []; let propsOn = true, to = null, toT = 0;
