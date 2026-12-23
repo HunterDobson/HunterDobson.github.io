@@ -69,7 +69,7 @@
     <div class="marks">
       <a href="#berk">BERK <span>Aerospace</span></a>
       <a href="#about">UNLV <span>Honors</span></a>
-      <a href="#l1">SEDS <span>UNLV</span></a>
+      <a href="#liquid">SEDS <span>UNLV</span></a>
       <a href="#l1">Tripoli <span>Rocketry</span></a>
       <a href="#space">Stellr <span>Space Design</span></a>
     </div>
@@ -90,14 +90,14 @@
   <div class="wrap">
     <div class="head">
       <div><span class="mono acc">01 / Portfolio</span><h2>Selected work</h2></div>
-      <span class="mono">Jump to <a class="acc" href="#berk">Berk</a> · <a class="acc" href="#l1">L1 rocket</a> · <a class="acc" href="#drone">Drone</a></span>
+      <span class="mono">Jump to <a class="acc" href="#berk">Berk</a> · <a class="acc" href="#liquid">Liquid engine</a> · <a class="acc" href="#l1">L1 rocket</a> · <a class="acc" href="#drone">Drone</a></span>
     </div>
     <div class="tabs" role="tablist">
-      <button class="on" data-f="all">All work<sup>5</sup></button>
+      <button class="on" data-f="all">All work<sup>6</sup></button>
       <button data-f="hardware">Hardware<sup>3</sup></button>
-      <button data-f="rocketry">Rocketry<sup>2</sup></button>
+      <button data-f="rocketry">Rocketry<sup>3</sup></button>
       <button data-f="systems">Systems<sup>1</sup></button>
-      <span class="mono count">5 projects</span>
+      <span class="mono count">6 projects</span>
     </div>
 
     <article class="proj reveal" id="berk" data-cat="hardware rocketry">
@@ -148,8 +148,36 @@
       </details>
     </article>
 
-    <article class="proj flip reveal" id="l1" data-cat="rocketry hardware">
-      <div class="top"><span class="mono">02 / SEDS UNLV + Tripoli</span><span class="mono">Rocketry</span></div>
+    <article class="proj flip reveal" id="liquid" data-cat="rocketry">
+      <div class="top"><span class="mono">02 / SEDS UNLV</span><span class="mono">Liquid propulsion</span></div>
+      <div class="row">
+        <div class="visual">
+          <svg viewBox="0 0 560 330" role="img" aria-label="Diagram of fluid, thermal and structural analysis of combustion devices in ANSYS">
+            <defs><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#1d6b45"/></marker></defs>
+            <text x="20" y="34" font-family="Inter" font-size="17" fill="#111a15">Combustion device analysis</text>
+            <text x="20" y="56" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#6c7770" letter-spacing="1">FLUID / THERMAL / STRUCTURAL</text>
+            <g font-family="Inter" font-size="13" fill="#111a15" text-anchor="middle">
+              <rect x="160" y="84" width="240" height="54" rx="8" fill="#e3ece6" stroke="#c9d1ca"/><text x="280" y="108">Combustion devices</text><text x="280" y="126" font-size="11" fill="#6c7770">SEDS liquid rocket engine</text>
+              <rect x="20" y="206" width="160" height="62" rx="8" fill="#fff" stroke="#1d6b45" stroke-width="1.5"/><text x="100" y="232">Fluid</text><text x="100" y="251" font-size="11" fill="#6c7770">How does it flow?</text>
+              <rect x="200" y="206" width="160" height="62" rx="8" fill="#fff" stroke="#1d6b45" stroke-width="1.5"/><text x="280" y="232">Thermal</text><text x="280" y="251" font-size="11" fill="#6c7770">How hot does it get?</text>
+              <rect x="380" y="206" width="160" height="62" rx="8" fill="#fff" stroke="#1d6b45" stroke-width="1.5"/><text x="460" y="232">Structural</text><text x="460" y="251" font-size="11" fill="#6c7770">Does it hold?</text>
+            </g>
+            <g stroke="#1d6b45" stroke-width="1.5" fill="none" marker-end="url(#d)"><path d="M220 138L104 204"/><path d="M280 138v66"/><path d="M340 138L456 204"/></g>
+            <text x="20" y="312" font-family="Inter" font-size="10.5" fill="#6c7770">Conceptual diagram, not simulation results.</text>
+          </svg>
+        </div>
+        <div>
+          <p class="kicker">Liquid propulsion · Dec 2026 – present</p>
+          <h3>Analyze the heart of a liquid engine.</h3>
+          <p>In the SEDS UNLV liquid rocket engine development group, I've started using ANSYS for fluid, thermal and structural analysis of combustion devices.</p>
+          <div class="stat"><b>3</b><span>types of analysis in ANSYS: fluid, thermal and structural</span></div>
+          <p class="pfacts mono">ANSYS · combustion devices · in progress</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj reveal" id="l1" data-cat="rocketry hardware">
+      <div class="top"><span class="mono">03 / SEDS UNLV + Tripoli</span><span class="mono">Rocketry</span></div>
       <div class="row">
         <a class="visual" href="cad.html#l1"><img src="assets/l1-rocket.webp" alt="CAD render of the L1 rocket" loading="lazy"><span class="cap">Assembled from my CAD and OpenRocket design</span></a>
         <div>
@@ -176,8 +204,8 @@
       </details>
     </article>
 
-    <article class="proj reveal" id="drone" data-cat="hardware">
-      <div class="top"><span class="mono">03 / UNLV Makerspace</span><span class="mono">Hardware</span></div>
+    <article class="proj flip reveal" id="drone" data-cat="hardware">
+      <div class="top"><span class="mono">04 / UNLV Makerspace</span><span class="mono">Hardware</span></div>
       <div class="row">
         <a class="visual" href="cad.html#drone"><img src="assets/fpv-drone.webp" alt="CAD render of the 6S FPV drone" loading="lazy" style="width:72%"><span class="cap">Full build assembled in CAD before buying parts</span></a>
         <div>
@@ -209,8 +237,8 @@
       </details>
     </article>
 
-    <article class="proj flip reveal" id="space" data-cat="systems">
-      <div class="top"><span class="mono">04 / Stellr (InSimEd)</span><span class="mono">Systems</span></div>
+    <article class="proj reveal" id="space" data-cat="systems">
+      <div class="top"><span class="mono">05 / Stellr (InSimEd)</span><span class="mono">Systems</span></div>
       <div class="row">
         <div class="visual">
           <svg viewBox="0 0 560 330" role="img" aria-label="Diagram of the lunar base RFP response">
@@ -240,8 +268,8 @@
       </details>
     </article>
 
-    <article class="proj reveal" data-cat="hardware">
-      <div class="top"><span class="mono">05 / PixArt Imaging</span><span class="mono">Hardware</span></div>
+    <article class="proj flip reveal" data-cat="hardware">
+      <div class="top"><span class="mono">06 / PixArt Imaging</span><span class="mono">Hardware</span></div>
       <div class="row">
         <div class="visual">
           <svg viewBox="0 0 560 330" role="img" aria-label="Diagram of optical slip sensing in a robot gripper">
@@ -322,7 +350,7 @@
         <dl>
           <dt class="mono">Education</dt><dd>UNLV Honors College · Accelerated BS, Mechanical Engineering · 3.8 GPA · Dec 2029</dd>
           <dt class="mono">Spring 2027</dt><dd>Calculus 3, Statics, Physics 2, SolidWorks (CSWA)</dd>
-          <dt class="mono">Tools</dt><dd>SolidWorks, Onshape, OpenRocket, OpenMotor, BurnSim, MATLAB, Python · CNC, lathe, welding, soldering, 3D printing, laser cutting</dd>
+          <dt class="mono">Tools</dt><dd>SolidWorks, ANSYS, Onshape, OpenRocket, OpenMotor, BurnSim, MATLAB, Python · CNC, lathe, welding, soldering, 3D printing, laser cutting</dd>
           <dt class="mono">Certifications</dt><dd>Tripoli Rocketry member · FAA registered, TRUST certified</dd>
         </dl>
       </div>
